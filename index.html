@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Outdoorscapes Design Group · Luxury Landscapes, Built for Arizona Living</title>
+<meta name="description"
+content="Outdoorscapes Design Group. A Gilbert, AZ design-build studio crafting pools, hardscape, and outdoor living spaces across the Phoenix Metro. Licensed ROC# 319880 & 342011." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Inter:wght@300;400;500&display=swap"
+rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+:root {
+--ink: #15160f;
+--ink2: #22241b;
+--paper: #f1eee7;
+--paper2: #e7e2d6;
+--concrete: #c7bfb1;
+--stone: #9c9486;
+--stone-d: #6e675b;
+--oak: #b08d57;
+--glass: #8b97a0;
+--sans: "Inter", system-ui, sans-serif;
+--serif: "Fraunces", Georgia, serif;
+--pad: clamp(20px, 5vw, 84px);
+}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box
+}
+html {
+background: var(--ink)
+}
+body {
+background: var(--paper);
+color: var(--ink);
+font-family: var(--sans);
+font-weight: 300;
+line-height: 1.6;
+overflow-x: hidden;
+-webkit-font-smoothing: antialiased
+}
+img {
+display: block;
+max-width: 100%
+}
+a {
+color: inherit;
+text-decoration: none
+}
+::selection {
+background: var(--oak);
+color: #1a1304
+}
+html.lenis,
+html.lenis body {
+height: auto
+}
+.lenis.lenis-smooth {
+scroll-behavior: auto !important
+}
+.lenis.lenis-stopped {
+overflow: hidden
+}
+.eyebrow {
+font-size: .62rem;
+letter-spacing: .42em;
+text-transform: uppercase;
+color: var(--oak);
+font-weight: 500
+}
+.num {
+font-variant-numeric: tabular-nums
+}
+/* loader */
+.loader {
+position: fixed;
+inset: 0;
+z-index: 120;
+background: var(--ink);
+display: grid;
+place-items: center;
+transition: opacity .8s
+}
+.loader.done {
+opacity: 0;
+pointer-events: none
+}
+.loader .mk {
+font-family: var(--sans);
+font-weight: 300;
+font-size: 1.3rem;
+letter-spacing: .5em;
+color: var(--paper);
+padding-left: .5em;
+text-align: center
+}
+.loader .bar {
+position: absolute;
+bottom: 16%;
+left: 50%;
+transform: translateX(-50%);
+width: 130px;
+height: 1px;
+background: rgba(241, 238, 231, .16);
+overflow: hidden
+}
+.loader .bar i {
+display: block;
+height: 100%;
+width: 0;
+background: var(--oak);
+transition: width .3s
+}
+/* nav */
+nav {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+z-index: 80;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 1.1rem var(--pad);
+color: var(--paper);
+pointer-events: none;
+transition: color .4s ease
+}
+nav .wm {
+display: flex;
+align-items: center;
+gap: .7rem;
+pointer-events: auto
+}
+nav .wm img {
+height: 34px;
+width: auto;
+filter: drop-shadow(0 1px 3px rgba(8,9,5,.6))
+}
+nav .wm span {
+font-size: .82rem;
+letter-spacing: .32em;
+font-weight: 500;
+text-shadow: 0 1px 2px rgba(8, 9, 5, .72), 0 0 12px rgba(8, 9, 5, .5)
+}
+nav .menu {
+display: flex;
+align-items: center;
+gap: 2rem;
+font-size: .66rem;
+letter-spacing: .24em;
+text-transform: uppercase;
+font-weight: 600
+}
+nav .menu a {
+pointer-events: auto;
+opacity: 1;
+text-shadow: 0 1px 2px rgba(8, 9, 5, .78), 0 0 12px rgba(8, 9, 5, .58);
+transition: color .25s, opacity .25s
+}
+nav .menu a:hover {
+color: var(--oak);
+opacity: 1
+}
+nav .menu .cta {
+border: 1px solid rgba(241,238,231,.5);
+padding: .55rem 1.1rem;
+text-shadow: none
+}
+nav .menu .cta:hover {
+background: var(--paper);
+color: var(--ink)
+}
+nav.on-light {
+color: var(--ink)
+}
+nav.on-light .wm span,
+nav.on-light .menu a {
+text-shadow: none
+}
+nav.on-light .wm img {
+filter: none
+}
+nav.on-light .menu a {
+opacity: .78
+}
+nav.on-light .menu a:hover {
+color: var(--oak);
+opacity: 1
+}
+nav.on-light .menu .cta {
+border-color: rgba(21,22,15,.3)
+}
+nav.on-light .menu .cta:hover {
+background: var(--ink);
+color: var(--paper)
+}
+@media(max-width:780px) {
+nav .menu a:not(.cta) {
+display: none
+}
+}
+/* FLYTHROUGH (pinned scrubbed cinematic sequence) */
+#fly {
+position: relative;
+height: 100vh;
+overflow: hidden;
+background: var(--ink)
+}
+#fly .layer {
+position: absolute;
+inset: 0;
+opacity: 0;
+will-change: transform, opacity
+}
+#fly .layer img {
+width: 100%;
+height: 100%;
+object-fit: cover
+}
+#fly .layer::after {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(180deg, rgba(12, 13, 9, .34), transparent 30%, transparent 55%, rgba(12, 13, 9, .72))
+}
+#fly .cap {
+position: absolute;
+left: var(--pad);
+bottom: 13vh;
+z-index: 5;
+color: #fff;
+max-width: 30ch;
+will-change: transform, opacity
+}
+#fly .cap .t {
+font-family: var(--serif);
+font-weight: 300;
+font-size: clamp(1.6rem, 3.2vw, 2.8rem);
+line-height: 1.1;
+opacity: 0
+}
+#fly h1 {
+position: absolute;
+left: var(--pad);
+bottom: 13vh;
+z-index: 6;
+color: #fff;
+will-change: transform, opacity
+}
+#fly h1 .k {
+display: block;
+font-family: var(--sans);
+font-weight: 600;
+font-size: .72rem;
+letter-spacing: .5em;
+text-transform: uppercase;
+color: #e8c489;
+margin-bottom: 1.1rem;
+padding-left: .4em;
+text-shadow: 0 1px 3px rgba(8, 9, 5, .85), 0 0 14px rgba(8, 9, 5, .6)
+}
+#fly h1 .b {
+font-family: var(--serif);
+font-weight: 300;
+font-size: clamp(3rem, 8vw, 7rem);
+line-height: .95;
+letter-spacing: .01em
+}
+.scrollcue {
+position: absolute;
+left: 50%;
+bottom: 3.5vh;
+transform: translateX(-50%);
+z-index: 7;
+color: rgba(255, 255, 255, .7);
+font-size: .55rem;
+letter-spacing: .4em;
+text-transform: uppercase;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: .6rem
+}
+.scrollcue .ln {
+width: 1px;
+height: 40px;
+background: linear-gradient(var(--oak), transparent)
+}
+/* generic */
+.wrap {
+padding: clamp(6rem, 13vh, 11rem) var(--pad)
+}
+.rv {
+opacity: 0;
+transform: translateY(40px)
+}
+/* manifesto */
+.manifesto {
+background: var(--paper);
+text-align: center
+}
+.manifesto .big {
+font-family: var(--serif);
+font-weight: 300;
+font-size: clamp(2rem, 5.2vw, 4.6rem);
+line-height: 1.12;
+max-width: 22ch;
+margin: 1.6rem auto 0;
+letter-spacing: -.01em
+}
+.manifesto .big em {
+font-style: italic;
+color: var(--oak)
+}
+/* material split */
+.material {
+background: var(--paper2)
+}
+.split {
+display: grid;
+grid-template-columns: 1.1fr .9fr;
+gap: clamp(2rem, 5vw, 5rem);
+align-items: center
+}
+.split .media {
+overflow: hidden
+}
+.split .media img {
+width: 100%;
+height: clamp(420px, 72vh, 720px);
+object-fit: cover
+}
+.split .copy h2 {
+font-family: var(--serif);
+font-weight: 300;
+font-size: clamp(2rem, 4.4vw, 3.6rem);
+line-height: 1.05;
+margin: 1rem 0 1.2rem
+}
+.split .copy p {
+color: var(--stone-d);
+max-width: 42ch;
+margin-bottom: 1rem
+}
+.split .meta {
+display: flex;
+gap: 2.6rem;
+margin-top: 2rem;
+flex-wrap: wrap
+}
+.split .meta .v {
+font-family: var(--serif);
+font-size: 1.9rem;
+color: var(--ink)
+}
+.split .meta .l {
+font-size: .6rem;
+letter-spacing: .2em;
+text-transform: uppercase;
+color: var(--stone-d);
+margin-top: .3rem
+}
+@media(max-width:820px) {
+.split {
+grid-template-columns: 1fr;
+gap: 2rem
+}
+.split .media img {
+height: 52vh
+}
+}
+/* services */
+.services {
+background: var(--paper)
+}
+.svc-head {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+gap: 2rem;
+flex-wrap: wrap;
+margin-bottom: clamp(2.5rem, 5vh, 4rem)
+}
+.svc-head h2 {
+font-family: var(--serif);
+font-weight: 300;
+font-size: clamp(2rem, 4.4vw, 3.6rem);
+line-height: 1.05;
+margin-top: 1rem;
+max-width: 16ch
+}
+.svc-head p {
+color: var(--stone-d);
+max-width: 34ch
+}
+.svc-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+border-top: 1px solid rgba(21, 22, 15, .14)
+}
+.svc-item {
+padding: 2.2rem 1.4rem 2.2rem 0;
+border-bottom: 1px solid rgba(21, 22, 15, .14);
+border-right: 1px solid rgba(21, 22, 15, .14)
+}
+.svc-item:nth-child(3n) {
+border-right: none;
+padding-right: 0
+}
+.svc-item .n {
+font-family: var(--serif);
+color: var(--oak);
+font-size: .95rem
+}
+.svc-item h3 {
+font-family: var(--serif);
+font-weight: 300;
+font-size: 1.5rem;
+margin-top: .8rem
+}
+@media(max-width:820px) {
+.svc-grid {
+grid-template-columns: 1fr 1fr
+}
+.svc-item:nth-child(3n) {
+border-right: 1px solid rgba(21, 22, 15, .14);
+padding-right: 1.4rem
+}
+.svc-item:nth-child(2n) {
+border-right: none;
+padding-right: 0
+}
+}
+@media(max-width:520px) {
+.svc-grid {
+grid-template-columns: 1fr
+}
+.svc-item {
+border-right: none !important;
+padding-right: 0 !important
+}
+}
+/* studio / data */
+.studio {
+background: var(--ink);
+color: var(--paper)
+}
+.studio .studio-top {
+display: grid;
+grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+gap: clamp(2.5rem, 5vw, 5.5rem);
+align-items: center;
+margin-bottom: clamp(3rem, 6vh, 5rem)
+}
+.studio .head {
+max-width: 40ch
+}
+.studio .head h2 {
+font-family: var(--serif);
+font-weight: 300;
+font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+line-height: 1.1;
+margin-top: 1rem
+}
+.studio .head .lede {
+color: var(--stone);
+max-width: 46ch;
+margin-top: 1.6rem;
+font-size: .98rem;
+line-height: 1.75
+}
+.studio .studio-media {
+position: relative;
+overflow: hidden;
+min-height: clamp(360px, 56vh, 560px);
+box-shadow: 0 30px 80px rgba(0, 0, 0, .45)
+}
+.studio .studio-media img {
+position: absolute;
+top: -12%;
+left: 0;
+width: 100%;
+height: 124%;
+object-fit: cover;
+will-change: transform
+}
+.studio .studio-media::after {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(to top right, rgba(8, 9, 5, .62), transparent 42%)
+}
+.studio .studio-media .cap {
+position: absolute;
+left: 1.1rem;
+bottom: 1rem;
+z-index: 2;
+font-family: var(--sans);
+font-size: .56rem;
+letter-spacing: .2em;
+text-transform: uppercase;
+color: var(--paper);
+text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 10px rgba(0, 0, 0, .7)
+}
+.studio .grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2rem;
+border-top: 1px solid rgba(241, 238, 231, .14);
+padding-top: 2.4rem
+}
+.studio .v {
+font-family: var(--serif);
+font-weight: 300;
+font-size: clamp(2.1rem, 5vw, 3.6rem);
+line-height: 1;
+color: #fff
+}
+.studio .v em {
+font-style: normal;
+color: var(--oak);
+font-size: .4em
+}
+.studio .l {
+font-size: .62rem;
+letter-spacing: .22em;
+text-transform: uppercase;
+color: var(--stone);
+margin-top: .7rem
+}
+@media(max-width:820px) {
+.studio .studio-top {
+grid-template-columns: 1fr;
+gap: 2rem
+}
+.studio .studio-media {
+min-height: 46vh
+}
+}
+@media(max-width:680px) {
+.studio .grid {
+grid-template-columns: 1fr;
+gap: 2.4rem
+}
+}
+/* testimonials */
+.words {
+background: var(--paper2)
+}
+.words-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: clamp(1.5rem, 3vw, 2.5rem)
+}
+.words-card {
+background: var(--paper);
+padding: 2.2rem;
+border-top: 2px solid var(--oak)
+}
+.words-card p {
+font-family: var(--serif);
+font-size: 1.15rem;
+line-height: 1.5;
+color: var(--ink2)
+}
+.words-card .who {
+margin-top: 1.4rem;
+font-size: .64rem;
+letter-spacing: .18em;
+text-transform: uppercase;
+color: var(--stone-d)
+}
+@media(max-width:820px) {
+.words-grid {
+grid-template-columns: 1fr
+}
+}
+/* inquire */
+.inquire {
+background: var(--paper);
+text-align: center
+}
+.inquire h2 {
+font-family: var(--serif);
+font-weight: 300;
+font-size: clamp(2.4rem, 6vw, 5rem);
+margin: 1rem 0
+}
+.inquire p {
+max-width: 46ch;
+margin: 0 auto 2rem;
+color: var(--stone-d)
+}
+.cta-btn {
+display: inline-flex;
+align-items: center;
+gap: .8rem;
+border: 1px solid var(--ink);
+padding: 1.05rem 2.2rem;
+font-size: .68rem;
+letter-spacing: .24em;
+text-transform: uppercase;
+font-weight: 600;
+background: var(--ink);
+color: var(--paper);
+transition: background .3s, color .3s
+}
+.cta-btn:hover {
+background: transparent;
+color: var(--ink)
+}
+.inquire .phone {
+margin-top: 1.6rem;
+font-size: .78rem;
+letter-spacing: .1em;
+color: var(--stone-d)
+}
+.inquire .phone a {
+color: var(--ink);
+border-bottom: 1px solid var(--oak)
+}
+footer {
+background: var(--ink);
+color: var(--stone);
+padding: 3.5rem var(--pad);
+display: flex;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 1.4rem;
+font-size: .64rem;
+letter-spacing: .16em;
+text-transform: uppercase
+}
+footer .wm {
+display: flex;
+align-items: center;
+gap: .6rem;
+letter-spacing: .5em;
+color: var(--paper)
+}
+footer .wm img {
+height: 24px;
+width: auto
+}
+footer .col {
+display: flex;
+flex-direction: column;
+gap: .6rem
+}
+footer .social {
+display: flex;
+gap: 1rem
+}
+footer .social a:hover {
+color: var(--oak)
+}
+@media (prefers-reduced-motion:reduce) {
+/* no flythrough: show the hero's resting frame statically (title + eyebrow over the photo) */
+.scrollcue {
+display: none
+}
+#fly #L0 {
+opacity: 1 !important;
+transform: none !important
+}
+#fly .cap {
+display: none
+}
+/* hide the motion-only beat-captions so they can't pile on the title */
+#fly h1 {
+opacity: 1
+}
+.rv {
+opacity: 1 !important;
+transform: none !important
+}
+}
+</style>
+</head>
+
+<body>
+  <div class="loader" id="loader">
+    <div class="mk">OUTDOORSCAPES</div>
+    <div class="bar"><i id="lbar"></i></div>
+  </div>
+
+  <nav>
+    <div class="wm">
+      <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/yN2updfkA1cq84DRhMng/media/65554118f63b4d1d27ef1524.png" alt="Outdoorscapes Design Group">
+      <span>OUTDOORSCAPES</span>
+    </div>
+    <div class="menu">
+      <a href="#material">Work</a>
+      <a href="#services">Services</a>
+      <a href="#studio">Studio</a>
+      <a href="#inquire" class="cta">Book a Consultation</a>
+    </div>
+  </nav>
+
+  <!-- FLYTHROUGH: scroll-scrubbed cinematic sequence -->
+  <section id="fly">
+    <div class="layer" id="L0"><img src="assets/img/pool-pergola.png" alt="Custom swimming pool by Outdoorscapes Design Group">
+    </div>
+    <div class="layer" id="L1"><img src="assets/img/patio-steps.png" alt="Custom patio and shade structure">
+    </div>
+    <div class="layer" id="L2"><img src="assets/img/stonework-water-feature.png" alt="Natural stonework and water feature">
+    </div>
+    <div class="layer" id="L3"><img src="assets/img/turf-pool-backyard.png" alt="Backyard turf and pool installation">
+    </div>
+    <h1 id="title"><span class="k">Outdoorscapes · Design Group</span><span class="b">Your backyard,<br>reimagined.</span></h1>
+    <div class="cap" id="C1">
+      <div class="t serif">Pools framed by stone and shade.</div>
+    </div>
+    <div class="cap" id="C2">
+      <div class="t serif">Fire, water, warm evenings.</div>
+    </div>
+    <div class="cap" id="C3">
+      <div class="t serif">Built for Arizona living.</div>
+    </div>
+    <div class="scrollcue"><span>Scroll</span><span class="ln"></span></div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto wrap">
+    <span class="eyebrow" data-rv>The studio</span>
+    <p class="big" data-rv>We don't just landscape yards.<br>We design <em>spaces you live in.</em></p>
+  </section>
+
+  <!-- MATERIAL -->
+  <section class="material wrap" id="material">
+    <div class="split">
+      <div class="media" data-rv><img src="assets/img/patio-planters.png" alt="Hand-set travertine patio, Outdoorscapes Design Group">
+      </div>
+      <div class="copy">
+        <span class="eyebrow" data-rv>Craft</span>
+        <h2 class="serif" data-rv>Travertine, stone, and nothing it doesn't need.</h2>
+        <p data-rv>Every patio is set by hand. Every wall built to hold its line against the Arizona sun for decades, not seasons. We use materials this climate rewards — not the ones that are easiest to install.</p>
+        <div class="meta" data-rv>
+          <div>
+            <div class="v serif num" data-count="3">0</div>
+            <div class="l">signature materials, honestly used</div>
+          </div>
+          <div>
+            <div class="v serif">0</div>
+            <div class="l">shortcuts taken</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services wrap" id="services">
+    <div class="svc-head">
+      <div>
+        <span class="eyebrow" data-rv>Our Difference</span>
+        <h2 class="serif" data-rv>Outdoor living, designed around you.</h2>
+      </div>
+      <p data-rv>One team, start to finish — design, permitting, and construction, with no subcontracted guesswork in between.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-item" data-rv><span class="n num">01</span><h3 class="serif">Custom Pool Design</h3></div>
+      <div class="svc-item" data-rv><span class="n num">02</span><h3 class="serif">Paver &amp; Stonework</h3></div>
+      <div class="svc-item" data-rv><span class="n num">03</span><h3 class="serif">Artificial Turf</h3></div>
+      <div class="svc-item" data-rv><span class="n num">04</span><h3 class="serif">Outdoor Kitchens</h3></div>
+      <div class="svc-item" data-rv><span class="n num">05</span><h3 class="serif">Fire Pits &amp; Fireplaces</h3></div>
+      <div class="svc-item" data-rv><span class="n num">06</span><h3 class="serif">Pergolas &amp; Ramadas</h3></div>
+      <div class="svc-item" data-rv><span class="n num">07</span><h3 class="serif">Landscape Lighting</h3></div>
+      <div class="svc-item" data-rv><span class="n num">08</span><h3 class="serif">3D Rendering Concepts</h3></div>
+      <div class="svc-item" data-rv><span class="n num">09</span><h3 class="serif">Outdoor Media Centers</h3></div>
+    </div>
+  </section>
+
+  <!-- STUDIO / DATA -->
+  <section class="studio wrap" id="studio">
+    <div class="studio-top">
+      <div class="head">
+        <span class="eyebrow" data-rv>The practice</span>
+        <h2 class="serif" data-rv>A design-build team that treats your backyard like our own.</h2>
+        <p class="lede" data-rv>From first sketch to final stone, we design, build, and stand behind every project ourselves — including HOA approvals and financing — so you're never left guessing who's responsible for what.</p>
+      </div>
+      <div class="studio-media" data-rv>
+        <img src="assets/img/putting-green.png" alt="Completed backyard renovation with putting green">
+        <span class="cap">Complete Backyard Build · Putting Green &amp; Patio</span>
+      </div>
+    </div>
+    <div class="grid">
+      <div data-rv>
+        <div class="v serif num" data-count="2">0</div>
+        <div class="l">Arizona contractor licenses<br>ROC 319880 (CR-21) &amp; 342011 (KA-5)</div>
+      </div>
+      <div data-rv>
+        <div class="v serif">Gilbert, AZ</div>
+        <div class="l">Serving the Phoenix Metro</div>
+      </div>
+      <div data-rv>
+        <div class="v serif">★★★★★</div>
+        <div class="l">Rated by Valley homeowners</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="words wrap">
+    <span class="eyebrow" data-rv>What clients say</span>
+    <h2 class="serif" style="font-weight:300;font-size:clamp(1.9rem,4.2vw,3rem);margin:1rem 0 3rem;max-width:20ch" data-rv>Spaces That Feel Like Home</h2>
+    <div class="words-grid">
+      <div class="words-card" data-rv>
+        <p>"They stayed within our budget and never pushed upgrades — just guided us to a yard we actually love."</p>
+        <div class="who">Rich G. · Gilbert, AZ</div>
+      </div>
+      <div class="words-card" data-rv>
+        <p>"Great ideas, a reasonable price, and they handled our HOA approval for us. We'd use them again in a heartbeat."</p>
+        <div class="who">Nicholas L. · Peoria, AZ</div>
+      </div>
+      <div class="words-card" data-rv>
+        <p>"The owner and crew were onsite and professional the whole way through. My backyard looks wonderful."</p>
+        <div class="who">Robin H. · Scottsdale, AZ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INQUIRE -->
+  <section class="inquire wrap" id="inquire">
+    <span class="eyebrow" data-rv>Start Your Project</span>
+    <h2 class="serif" data-rv>Luxury starts outside.</h2>
+    <p data-rv>Free, no-pressure design consultations for Gilbert, Scottsdale, Peoria, Queen Creek, and the greater Phoenix Metro. Let's talk about what your backyard could become.</p>
+    <a class="cta-btn" data-rv href="https://api.leadconnectorhq.com/widget/booking/SQq2Y8B7ymiZzMj1ZdLD" target="_blank" rel="noopener">Book a Consultation</a>
+    <div class="phone" data-rv>Or call <a href="tel:+14809349696">(480) 934-9696</a></div>
+  </section>
+
+  <footer>
+    <div class="wm">
+      <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/yN2updfkA1cq84DRhMng/media/65554118f63b4d1d27ef1524.png" alt="Outdoorscapes Design Group">
+      OUTDOORSCAPES
+    </div>
+    <div class="col">
+      <span>610 N. Gilbert Rd. #106, Gilbert, AZ 85234</span>
+      <span>(480) 934-9696</span>
+    </div>
+    <div class="col">
+      <div class="social">
+        <a href="https://www.facebook.com/p/Outdoorscapes-Design-100063482013903/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/outdoorscapes_design/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <span>© 2026 Outdoorscapes Design Group</span>
+      <span>ROC# 319880 (CR-21) &amp; 342011 (KA-5)</span>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const loader=document.getElementById('loader'), lbar=document.getElementById('lbar');
+  const imgs=[...document.images]; let n=0;
+  const done=()=>{ n++; if(lbar)lbar.style.width=Math.round(n/Math.max(1,imgs.length)*100)+'%'; if(n>=imgs.length) fin(); };
+  let f=false; function fin(){ if(f)return; f=true; setTimeout(()=>{loader.classList.add('done'); start();},250); }
+  imgs.forEach(i=> i.complete?done():(i.addEventListener('load',done),i.addEventListener('error',done)));
+  setTimeout(fin, 6000);
+
+  function start(){
+    if(!window.gsap){ document.querySelectorAll('.rv,[data-rv]').forEach(e=>{e.style.opacity=1;e.style.transform='none';}); return; }
+    gsap.registerPlugin(ScrollTrigger);
+    const lenis = (!REDUCED && window.Lenis) ? new Lenis({lerp:0.08, smoothWheel:true}) : null;
+    if(lenis){ lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0); }
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{duration:1.4}):t.scrollIntoView({behavior:'smooth'});}));
+
+    // nav contrast: bone over the dark hero/studio/footer, flip to ink over the light sections (no backdrop bar)
+    const navEl=document.querySelector('nav');
+    const lightSecs=[...document.querySelectorAll('.manifesto,.material,.services,.words,.inquire')];
+    function navSpy(){ const y=46; let light=false; for(const s of lightSecs){ const r=s.getBoundingClientRect(); if(r.top<=y && r.bottom>=y){ light=true; break; } } navEl.classList.toggle('on-light',light); }
+    navSpy(); window.addEventListener('scroll',navSpy,{passive:true}); if(lenis) lenis.on('scroll',navSpy);
+
+    if(REDUCED){
+      document.querySelectorAll('[data-count]').forEach(el=>{const t=+el.getAttribute('data-count');const cv=el.querySelector('.cv');(cv||el).textContent=t.toLocaleString();});
+      document.querySelectorAll('.rv,[data-rv]').forEach(e=>{e.style.opacity=1;e.style.transform='none';});
+      return;
+    }
+
+    // FLYTHROUGH: pinned scrub crossfading + pushing through 4 layers
+    gsap.set('#L0',{opacity:1, scale:1.04});
+    gsap.set('#title',{opacity:1, y:0});
+    // one-time cold-open entrance (title is visible at rest, then lifts away on scroll)
+    gsap.from('#title .k',{opacity:0,y:24,duration:1,delay:.2,ease:'power3.out'});
+    gsap.from('#title .b',{opacity:0,y:48,duration:1.3,delay:.35,ease:'power3.out'});
+    gsap.fromTo('.scrollcue',{opacity:0},{opacity:1,duration:1,delay:1.1});
+    const tl=gsap.timeline({scrollTrigger:{trigger:'#fly', start:'top top', end:'+=360%', scrub:true, pin:true, anticipatePin:1}});
+    // title holds at rest, lifts away as the push-in begins
+    tl.to('#L0',{scale:1.18,duration:2,ease:'none'},0)
+      .to('#title',{opacity:0,y:-34,duration:.6,ease:'power1.in'},0.5)
+      .to('.scrollcue',{opacity:0,duration:.3,ease:'none'},0.25)
+      // L0 -> L1
+      .to('#L0',{opacity:0,duration:.7},1.4)
+      .fromTo('#L1',{opacity:0,scale:1.16},{opacity:1,scale:1.02,duration:.9,ease:'none'},1.3)
+      .fromTo('#C1 .t',{opacity:0,y:24},{opacity:1,y:0,duration:.4},1.7).to('#C1 .t',{opacity:0,duration:.3},2.5)
+      // L1 -> L2
+      .to('#L1',{opacity:0,scale:1.12,duration:.7},2.5)
+      .fromTo('#L2',{opacity:0,scale:1.16},{opacity:1,scale:1.02,duration:.9,ease:'none'},2.4)
+      .fromTo('#C2 .t',{opacity:0,y:24},{opacity:1,y:0,duration:.4},2.8).to('#C2 .t',{opacity:0,duration:.3},3.5)
+      // L2 -> L3
+      .to('#L2',{opacity:0,scale:1.12,duration:.7},3.5)
+      .fromTo('#L3',{opacity:0,scale:1.16},{opacity:1,scale:1.04,duration:1.1,ease:'none'},3.4)
+      .fromTo('#C3 .t',{opacity:0,y:24},{opacity:1,y:0,duration:.4},3.9);
+
+    // reveals
+    gsap.utils.toArray('[data-rv]').forEach(el=>gsap.fromTo(el,{opacity:0,y:44},{opacity:1,y:0,duration:1.15,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 86%'}}));
+
+    // studio model image: slow parallax drift
+    const sm=document.querySelector('.studio-media img');
+    if(sm) gsap.fromTo(sm,{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'.studio-media',start:'top bottom',end:'bottom top',scrub:true}});
+
+    // count-ups
+    gsap.utils.toArray('[data-count]').forEach(el=>{
+      const target=+el.getAttribute('data-count'), cv=el.querySelector('.cv'), node=cv||el, o={v:0};
+      ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>gsap.to(o,{v:target,duration:1.7,ease:'power2.out',onUpdate:()=>node.textContent=Math.round(o.v).toLocaleString()})});
+    });
+
+    setTimeout(()=>ScrollTrigger.refresh(),300);
+  }
+})();
+  </script>
+</body>
+
+</html>
